@@ -204,6 +204,7 @@ window.CONFIG = {
     { app: "bin" }
   ],
 
-  // windows open when someone first arrives (desktop-size screens)
-  openOnArrival: ["profile", "msn", "izzcam"]
+  // windows open when someone first arrives. the last one in the list ends up in front
+  openOnArrival: ["profile", "msn", "izzcam", "socials"],
+  openOnArrivalPhone: ["socials"]
 };

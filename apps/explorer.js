@@ -5,14 +5,16 @@
   const tb = (src, label, fn, t) => el("button.xtb", { type: "button", title: label, onclick: fn }, el("img", { src: `assets/icons/${src}.png`, width: 24, height: 24, alt: "" }), t ? el("span", label) : null);
   const isImg = (s) => /[/.]/.test(s);
 
-  function explorer(id, root, size) {
+  function explorer(id, root, size, args = {}) {
+    // on arrival: use the arrangement from desktop.js, and float (not full screen) on phones
+    const spot = args.arrival ? { ...((Izz.state.layout || {})[id] || {}), small: true } : {};
     let trail = [root], fwd = [], view = null, sel = null;
     const cur = () => trail[trail.length - 1];
     const back = tb("back", "Back", () => { if (trail.length > 1) { fwd.push(trail.pop()); draw(); } }, 1), fw = tb("forward", "Forward", () => { if (fwd.length) { trail.push(fwd.pop()); draw(); } }), up = tb("up", "Up", () => back.click());
     const views = tb("views", "Views", (e) => { const r = e.currentTarget.getBoundingClientRect(), v = view || cur().view || "icons"; Izz.menu(r.left, r.bottom, [["thumbs", "Thumbnails"], ["icons", "Icons"], ["list", "Details"]].map(([k, l]) => ({ label: l, check: v === k, fn: () => { view = k; draw(); } }))); });
     const addr = el("div.addr-in.sunk"), side = el("aside.side"), main = el("div.files", { tabindex: 0 }), count = el("span"), right = el("span", "My Computer");
     const body = el("div.xp-exp", el("div.toolbar", back, fw, up, el("i.tsep"), tb("search-tb", "Search", () => Izz.open("run"), 1), el("i.tsep"), views), el("div.addr", el("span", "Address"), addr), el("div.exp-main", side, main));
-    const w = Izz.win({ id, title: root.name, icon: root.icon, w: size[0], h: size[1], remember: true, content: el("div.fillcol", body, el("div.status", count, right)), menu: { File: () => [{ label: "Open", off: !sel, bold: true, fn: () => openNode(sel) }, "-", { label: "Close", fn: () => w.close() }], View: () => [["thumbs", "Thumbnails"], ["icons", "Icons"], ["list", "Details"]].map(([k, l]) => ({ label: l, check: (view || cur().view || "icons") === k, fn: () => { view = k; draw(); } })).concat("-", { label: "Refresh", fn: draw }), Go: () => [{ label: "Back", off: trail.length < 2, fn: () => back.click() }, { label: "My Computer", fn: () => go(Izz.fs.computer, true) }, { label: "My Pictures", fn: () => go(Izz.fs.pictures, true) }, { label: "My Socials", fn: () => go(Izz.fs.socials, true) }], Help: [{ label: "About Izz OS", fn: () => Izz.open("about") }] }, onClose: () => off() });
+    const w = Izz.win({ id, title: root.name, icon: root.icon, w: size[0], h: size[1], remember: true, ...spot, content: el("div.fillcol", body, el("div.status", count, right)), menu: { File: () => [{ label: "Open", off: !sel, bold: true, fn: () => openNode(sel) }, "-", { label: "Close", fn: () => w.close() }], View: () => [["thumbs", "Thumbnails"], ["icons", "Icons"], ["list", "Details"]].map(([k, l]) => ({ label: l, check: (view || cur().view || "icons") === k, fn: () => { view = k; draw(); } })).concat("-", { label: "Refresh", fn: draw }), Go: () => [{ label: "Back", off: trail.length < 2, fn: () => back.click() }, { label: "My Computer", fn: () => go(Izz.fs.computer, true) }, { label: "My Pictures", fn: () => go(Izz.fs.pictures, true) }, { label: "My Socials", fn: () => go(Izz.fs.socials, true) }], Help: [{ label: "About Izz OS", fn: () => Izz.open("about") }] }, onClose: () => off() });
     if (w.reused) return w;
     const off = Izz.on("fs", () => draw());
     function go(n, reset) { if (reset) trail = [n]; else trail.push(n); fwd = []; view = null; sound("click", 0.35); draw(); n.onEnter && n.onEnter(); }
@@ -56,5 +58,5 @@
     draw(); return w;
   }
   const size = { computer: [620, 440], socials: [600, 430], pictures: [640, 470], games: [520, 360], bin: [600, 420] };
-  Object.keys(size).forEach((id) => Izz.app(id, { open: () => explorer(id, Izz.fs[id], size[id]) }));
+  Object.keys(size).forEach((id) => Izz.app(id, { open: (args) => explorer(id, Izz.fs[id], size[id], args) }));
 })();

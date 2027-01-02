@@ -178,10 +178,12 @@
   L.msn = { x: W - 262, y: Math.round(H * 0.05), w: 236, h: Math.min(430, Math.round(H * 0.56)) };
   L.izzcam = { x: Math.min(L.profile.x + L.profile.w - 46, W - 560), y: Math.round(H * 0.19) };
   L.music = { x: W - 275 - 40, y: H - 116 * 2 - 26 };
+  const sw = Math.min(580, W - 24), sh = Math.min(462, H - 60);
+  L.socials = Izz.isMobile() ? { x: 6, y: 46, w: W - 12, h: Math.min(500, H - 190) } : { x: W > 1000 ? Math.max(left + 40, W - 275 - 56 - sw) : W - sw - 12, y: Math.min(Math.round(H * 0.37), H - sh - 14), w: sw, h: sh };
   async function arrive() {
-    if (Izz.isMobile()) { await wait(400); Izz.open("izzcam"); }
-    else for (const id of C.openOnArrival) { if (Izz.apps[id] && !(W < 1000 && id === "izzcam")) { await Izz.open(id); await wait(160); } }
-    if (C.music.autoOpen && !Izz.isMobile() && W > 1000) (window.requestIdleCallback || setTimeout)(() => Izz.open("music", { quiet: true }), { timeout: 1500 });
+    if (Izz.isMobile()) { await wait(400); for (const id of C.openOnArrivalPhone || ["socials"]) if (Izz.apps[id]) await Izz.open(id, { arrival: true }); }
+    else for (const id of C.openOnArrival) { if (Izz.apps[id] && !(W < 1000 && id === "izzcam")) { await Izz.open(id, { arrival: true }); await wait(160); } }
+    if (C.music.autoOpen && !Izz.isMobile() && W > 1000) (window.requestIdleCallback || setTimeout)(async () => { const front = Izz.state.active; await Izz.open("music", { quiet: true }); if (front && !front.closed && !front.min && Izz.state.active && Izz.state.active.id === "winamp") front.focus(); }, { timeout: 1500 });
   }
   if (!new URLSearchParams(location.search).has("blank")) arrive();
 })();
