@@ -17,7 +17,7 @@ window.CONFIG = {
   // where your nose is in the profile picture (% from left, % from top, size %). for honking.
   nose: { x: 56, y: 62, size: 17 },
 
-  siteUrl: "https://your-username.github.io/your-repo/",   // used by the "link to me" button
+  siteUrl: "https://izzter.github.io/",   // used by the "link to me" button
 
   tagline: "\"certified clown, uncertified everything else\"",
   details: ["soft alternative femboy", "computer science nerd", "aspiring dj", "the internet"],
