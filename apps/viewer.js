@@ -1,0 +1,21 @@
+/* viewer.js — Windows Picture and Fax Viewer. images, gifs & videos */
+(function () {
+  "use strict";
+  const { el, sound } = Izz; const isVid = (f) => /\.(mp4|webm|mov|m4v)$/i.test(f); let n = 0;
+  Izz.app("viewer", { open({ list, index = 0 }) {
+    let i = index, zoom = 0, rot = 0, timer = null; const stage = el("div.pv-stage"), cap = el("div.pv-cap");
+    const B = (g, label, fn) => el("button.pv-b", { type: "button", title: label, "aria-label": label, onclick: fn, html: g });
+    const play = B('<svg width="18" height="18"><path d="M3 2h12v9H3z" fill="#fff" stroke="#a0125c"/><path d="M7 4l5 2.5L7 9z" fill="#dc329d"/><path d="M9 11v5M5 16h8" stroke="#a0125c" stroke-width="1.5"/></svg>', "Start slide show", () => slides());
+    const body = el("div.fillcol.pv", stage, cap, el("div.pv-bar", B('<svg width="20" height="20"><circle cx="10" cy="10" r="9" fill="#dc329d" stroke="#7a1750"/><path d="M12 5L6.5 10 12 15z" fill="#fff"/></svg>', "Previous", () => step(-1)), B('<svg width="20" height="20"><circle cx="10" cy="10" r="9" fill="#dc329d" stroke="#7a1750"/><path d="M8 5l5.5 5L8 15z" fill="#fff"/></svg>', "Next", () => step(1)), el("i.tsep"), B('<svg width="18" height="18"><path d="M1.500 1.500h15v15h-15z" fill="#fff" stroke="#a0125c"/><path d="M4 7V4h3M14 7V4h-3M4 11v3h3M14 11v3h-3" fill="none" stroke="#dc329d" stroke-width="1.6"/></svg>', "Best fit", () => { zoom = 0; fit(); }), B('<svg width="18" height="18"><circle cx="7.500" cy="7.500" r="5.500" fill="#ffe3f1" stroke="#a0125c" stroke-width="1.500"/><path d="M12 12l5 5" stroke="#a0125c" stroke-width="2.500"/><path d="M5 7.500h5M7.500 5v5" stroke="#dc329d" stroke-width="1.500"/></svg>', "Zoom in", () => { zoom = Math.min(4, (zoom || 1) * 1.3); fit(); }), B('<svg width="18" height="18"><circle cx="7.500" cy="7.500" r="5.500" fill="#ffe3f1" stroke="#a0125c" stroke-width="1.500"/><path d="M12 12l5 5" stroke="#a0125c" stroke-width="2.500"/><path d="M5 7.500h5" stroke="#dc329d" stroke-width="1.500"/></svg>', "Zoom out", () => { zoom = Math.max(0.3, (zoom || 1) / 1.3); fit(); }), play, el("i.tsep"), B('<svg width="18" height="18"><path d="M14 6A6 6 0 1 0 15 11" fill="none" stroke="#a0125c" stroke-width="2"/><path d="M15 1v6H9z" fill="#dc329d"/></svg>', "Rotate", () => { rot = (rot + 90) % 360; fit(); })));
+    const w = Izz.win({ id: "viewer" + (n++ % 3), title: "", icon: "picture-file", w: 560, h: 520, content: body, onClose: () => { clearInterval(timer); off(); document.removeEventListener("keydown", key); } });
+    if (w.reused) { w.close(); return Izz.open("viewer", { list, index }); }
+    const off = Izz.on("slideshow", () => { if (Izz.state.active === w && !timer) slides(); });
+    function fit() { const m = stage.firstElementChild; if (m) { m.style.transform = `rotate(${rot}deg) scale(${zoom || 1})`; stage.classList.toggle("zoomed", zoom > 1); } }
+    function show() { const it = list[i], name = it.name || it.file.split("/").pop(); zoom = rot = 0; stage.replaceChildren(isVid(it.file) ? el("video", { src: it.file, controls: true, playsinline: true, autoplay: !timer }) : el("img", { src: it.file, alt: it.caption || name, draggable: false })); w.setTitle(name + " - Windows Picture and Fax Viewer"); cap.textContent = it.caption || ""; cap.hidden = !it.caption; }
+    function step(d) { i = (i + d + list.length) % list.length; sound("click", 0.2); show(); }
+    function slides() { if (timer) { clearInterval(timer); timer = null; play.classList.remove("on"); w.toggleMax(Izz.isMobile()); } else { play.classList.add("on"); w.toggleMax(true); timer = setInterval(() => { if (!w.min) step(1); }, 3500); } }
+    const key = (e) => { if (Izz.state.active !== w || /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); else if (e.key === "Escape" && timer) slides(); }; document.addEventListener("keydown", key);
+    let sx = null; stage.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true }); stage.addEventListener("touchend", (e) => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50 && zoom <= 1) step(d < 0 ? 1 : -1); sx = null; });
+    show(); return w;
+  } });
+})();

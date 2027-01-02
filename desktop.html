@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>izz's computer</title>
+<meta name="description" content="izz's silly little corner of the internet">
+<meta name="theme-color" content="#dc329d">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles/xp.css">
+<link rel="stylesheet" href="styles/desktop.css">
+<link rel="stylesheet" href="styles/apps.css">
+</head>
+<body>
+<main id="desktop">
+  <div id="icons"></div>
+  <img id="wall-izz" src="assets/images/cutouts/izz-mirror.webp" alt="" draggable="false">
+  <button id="wish" type="button" aria-label="a glittery star"><img src="assets/gifs/glitter-star.gif" alt="" width="52" draggable="false"></button>
+  <div id="windows"></div>
+</main>
+<footer id="taskbar">
+  <button id="start" type="button" aria-label="Start" aria-expanded="false"></button>
+  <div id="quick">
+    <button type="button" data-open="profile" title="Internet Explorer"><img src="assets/icons/16/internet-explorer.png" width="16" height="16" alt="Internet Explorer"></button>
+    <button type="button" data-open="honkcam" title="honk.exe"><img src="assets/icons/16/windows-catalog.png" width="16" height="16" alt="honk.exe"></button>
+    <button type="button" data-open="pawscam" title="paws.gif"><img src="assets/icons/16/digital-camera.png" width="16" height="16" alt="paws.gif"></button>
+    <button type="button" data-open="desktop" title="Show Desktop"><img src="assets/icons/16/desktop.png" width="16" height="16" alt="Show Desktop"></button>
+  </div>
+  <div id="tasks"></div>
+  <div id="tray">
+    <button id="tray-secrets" type="button"><img src="assets/icons/16/key.png" width="16" height="16" alt="Little Secrets"></button>
+    <button id="tray-msn" type="button" title="MSN Messenger"><img src="assets/icons/16/messenger.png" width="16" height="16" alt="MSN Messenger"></button>
+    <button id="tray-sound" type="button"><img src="assets/icons/16/sound.png" width="16" height="16" alt="Sounds"></button>
+    <button id="clock" type="button"></button>
+  </div>
+</footer>
+<div id="startmenu" hidden></div>
+<noscript>izz's computer needs javascript to turn on :(</noscript>
+<script src="config.js"></script>
+<script src="scripts/core.js"></script>
+<script src="scripts/wm.js"></script>
+<script src="scripts/secrets.js"></script>
+<script src="scripts/fs.js"></script>
+<script src="scripts/desktop.js"></script>
+<script src="scripts/buddy.js"></script>
+</body>
+</html>
