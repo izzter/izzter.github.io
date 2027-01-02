@@ -1,0 +1,17 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>izz.exe ♡ sign in</title>
+<link rel=icon href="media/msn.png"><link rel=stylesheet href="style.css">
+<body class="splash">
+<main id="gate">
+<video id="intro" poster="media/poster.jpg" src="media/welcome.mp4" muted loop autoplay playsinline aria-label="Izz's animated pink Windows desktop"></video>
+<a class="dialog window" href="desktop.html"><div class="title">Izz says...<span>♡</span></div><div class=prompt><img src="media/msn.png" alt="">welcome to my desktop :3</div><b class=btn>Enter</b></a>
+</main>
+<button id=motion aria-label="Pause animation">II</button>
+<script>
+const movie=document.querySelector('video'),toggle=document.querySelector('button')
+if(matchMedia('(max-aspect-ratio:1/1)').matches){movie.poster='media/phone.jpg';movie.src='media/phone.mp4'}
+matchMedia("(max-aspect-ratio:1/1)").onchange=e=>{let play=!movie.paused;movie.poster=e.matches?"media/phone.jpg":"media/poster.jpg";movie.src=e.matches?"media/phone.mp4":"media/welcome.mp4";movie.autoplay=play;if(play)movie.play()}
+function pause(){movie.pause();toggle.textContent='Play';toggle.setAttribute('aria-label','Play animation')}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){movie.autoplay=false;pause()}
+toggle.onclick=()=>{if(!movie.paused)pause();else {movie.play();toggle.textContent='II';toggle.setAttribute('aria-label','Pause animation')}}
+onkeydown=e=>{if(e.key==='Enter'&&e.target!==toggle)location.href='desktop.html'}
+</script></body></html>
