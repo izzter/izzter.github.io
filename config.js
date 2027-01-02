@@ -91,17 +91,17 @@ window.CONFIG = {
      reorder = move the line. rename = change name. hide = hidden: true.
      icon can be a name from assets/icons/social/ or any image path */
   socials: [
-    { name: "Reddit",     icon: "reddit",     url: "" },
-    { name: "Twitter",    icon: "twitter",    url: "" },
-    { name: "Instagram",  icon: "instagram",  url: "" },
+    { name: "Reddit",     icon: "reddit",     url: "https://www.reddit.com/u/Automatic_Chef5769/s/6yk2NXmCyy" },
+    { name: "Twitter",    icon: "twitter",    url: "https://x.com/_izzter?s=11" },
+    { name: "Instagram",  icon: "instagram",  url: "https://www.instagram.com/izzterrr?cnvx=M2oxOXBrbmJtaWpq&utm_source=qr" },
     { name: "Bluesky",    icon: "bluesky",    url: "" },
-    { name: "Discord",    icon: "discord",    url: "" },
-    { name: "Twitch",     icon: "twitch",     url: "" },
-    { name: "TikTok",     icon: "tiktok",     url: "" },
-    { name: "YouTube",    icon: "youtube",    url: "" },
-    { name: "GitHub",     icon: "github",     url: "" },
-    { name: "Throne",     icon: "throne",     url: "" },
-    { name: "SoundCloud", icon: "soundcloud", url: "" },
+    { name: "Discord",    icon: "discord",    url: "https://discord.com/users/666342793068675074" },
+    { name: "Twitch",     icon: "twitch",     url: "https://twitch.tv/pierotteow" },
+    { name: "TikTok",     icon: "tiktok",     url: "https://tiktok.com/@izzter4" },
+    { name: "YouTube",    icon: "youtube",    url: "https://youtube.com/@izzychka" },
+    { name: "GitHub",     icon: "github",     url: "https://github.com/lilacruntime" },
+    { name: "Throne",     icon: "throne",     url: "https://throne.com/izzter" },
+    { name: "SoundCloud", icon: "soundcloud", url: "https://on.soundcloud.com/0oxzZjPO3tdG06iuBc" },
     { name: "my other website", icon: "assets/icons/48/web-page.png", url: "", hidden: true }
   ],
 
